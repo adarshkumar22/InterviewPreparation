@@ -1,0 +1,57 @@
+class Solution {
+public:
+    string reverseWords(string s) {
+        vector<string> words;
+        stringstream ss(s);
+        string tmp;
+        while (ss >> tmp)
+            words.push_back(tmp);
+
+        string ans;
+        for (int i = words.size() - 1; i >= 0; --i) {
+            if (i != words.size() - 1) ans += " ";
+            ans += words[i];
+        }
+        return ans;
+    }
+};
+
+
+
+
+class Solution {
+public:
+    // This has 2 approaches
+    // First will be to simply store the words in a vector
+    // Second is a good one, where we first reverse the string and reverse words separately while shifting them if needed
+    string reverseWords(string s) {
+        reverse(s.begin(), s.end());
+        int j = 0, n = s.size();
+        int start = 0;
+        while(start < n) {
+            while(start < n && s[start] == ' ') start++;
+            int end = start;
+            while(end < n && s[end] != ' ') end++;
+            end--;
+            if(start == n) break;
+            int start1 = start, end1 = end;
+            cout<<s<<", ";
+
+            // Reversing the word found in start, end
+            cout<<s<<", ";
+            while(start < end) {
+                swap(s[start++], s[end--]);
+            }
+
+            // Shifting the reversed word to correct index
+            end = end1;
+            while(start1 <= end1) {
+                s[j++] = s[start1++];
+            }
+            s[j++] = ' '; // Adding the space
+            cout<<s<<", "<<endl;
+            start = end+2;
+        }
+        return s.substr(0, j-1);
+    }
+};

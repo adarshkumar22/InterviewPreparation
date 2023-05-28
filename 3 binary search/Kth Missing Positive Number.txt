@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int findKthPositive(vector<int>& arr, int k) {
+        int n = arr.size(), ansIndex = n-1;
+        int lo = 0, hi = n-1; // Array indexes
+
+        if(arr[hi] - n < k) return n + k; // expected number at hi index is n, if number of missing elements in less than k that means answer is more than arr[hi], you can return arr.size() + k.
+
+        while(lo <= hi) {
+            int mid = (lo + hi) / 2;
+            int curNum = arr[mid]; // cur number at index mid
+            int expNum = mid+1; //expected number for index mid
+
+            if(curNum - expNum >= k) { // if there diff is >= k that means cur number is way ahead of the actual number it should have been. 
+                ansIndex = mid; // If difference is more than the (index-1) will behave like the line 7 condition
+                hi = mid - 1;
+            }
+            else {
+                lo = mid + 1;
+            }
+        }
+        cout<<ansIndex<<endl;
+        return ansIndex + k;
+    }
+};

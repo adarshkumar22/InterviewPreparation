@@ -1,0 +1,42 @@
+class Solution {
+    bool is_valid(long target,vector<int>&nums, int m){
+        int count=1;
+        long total=0;
+        for(int num:nums){
+            total+=num;
+            if(total>target){
+                total=num;
+                count++;
+                if(count>m) return false;
+            }
+        }
+        
+        return true;
+    }
+
+public:
+    int splitArray(vector<int>& nums, int m) {
+        int maxi=0, sum=0;
+        for(int num:nums){
+            maxi=max(num,maxi);
+            sum+=num;
+        }
+        
+        if(m==1) return sum;
+        
+        long lo=maxi,hi=sum;
+        int ans = 0;
+        while(lo <= hi){
+            long mid=(lo+hi)/2;
+            if(is_valid(mid,nums,m)){
+                ans = mid;
+                hi = mid-1;
+            }
+            else{
+                lo = mid+1;
+            }
+        }
+        
+        return ans;
+    }
+};

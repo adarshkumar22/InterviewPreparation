@@ -1,0 +1,27 @@
+class Solution {
+public:
+    int myAtoi(string s) {
+        int n = s.size();
+        int i=0;
+        while(s[i]==' ') i++;
+        int pon = 1;
+        if(s[i]=='-') pon = -1;
+        if(s[i]=='+' || s[i]=='-') i++;
+        long ans = 0;
+        while(i<n) {
+            if(s[i]>='0' && s[i]<='9') {
+                ans = ans*10+(s[i]-'0');
+                if(ans*pon <=INT_MIN) {
+                    return INT_MIN;
+                }
+                if(ans*pon >= INT_MAX) {
+                    return INT_MAX;
+                }
+            }
+            else break;
+            i++;
+        }
+        ans*=pon;
+        return ans;
+    }
+};
