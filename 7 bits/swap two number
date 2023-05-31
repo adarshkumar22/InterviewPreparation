@@ -1,0 +1,14 @@
+XOR a with b, and store the result in a.
+XOR b with the new value of a, and store the result in b.
+XOR a with the new value of b, and store the result in a.
+a ^ b -> a (newa = a^b)
+b ^ newa -> b (Now b is a)
+a ^ newb -> a (As b = a now, and a was a^b, so now a = b)
+
+
+
+
+
+a = a + b;
+  b = a - b;
+  a = a - b;
