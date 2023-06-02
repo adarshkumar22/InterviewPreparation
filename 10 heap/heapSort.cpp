@@ -24,7 +24,10 @@ void printArray(int arr[], int N)
 	cout << el;
 }
 void heapsort(int arr[], int n) {
-	// below line creates heap using heapify operation on an array in nlogn time
+	// The idea is, simply build Max Heap without caring about the input. Start from the bottom-most and 
+	// rightmost internal node of Min-Heap and heapify all internal nodes in the bottom-up way to build 
+	// the Max heap.
+
 	for (int i = n / 2; i >= 1; i--) {
 		heapify(arr, n, i);
 	}
