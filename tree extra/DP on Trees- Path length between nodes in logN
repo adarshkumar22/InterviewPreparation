@@ -1,0 +1,95 @@
+#include<bits/stdc++.h>
+#define ll long long
+#define pb push_back
+#define fr(a,b) for(int i = a; i < b; i++)
+#define rep(i,a,b) for(int i = a; i < b; i++)
+#define mod 1000000007
+#define inf (1LL<<60)
+#define all(x) (x).begin(), (x).end()
+#define prDouble(x) cout << fixed << setprecision(10) << x
+#define triplet pair<ll,pair<ll,ll>>
+#define fast_io ios_base::sync_with_stdio(false);cin.tie(NULL)
+using namespace std;
+ 
+vector<int> tree[200001];
+int up[200001][20];
+int lvl[200001];
+ 
+ void dfs(int src, int par, int level=0){
+    lvl[src]=level;
+    for(int child:tree[src]) {
+        if(child != par) {
+            dfs(child, src, level+1);
+        }
+    }
+ }
+void binary_lifting(int src, int par)
+{
+    up[src][0] = par;
+    for(int i = 1; i < 20; i++)
+    {
+        if(up[src][i-1] != -1)
+            up[src][i] = up[up[src][i-1]][i-1];
+        else up[src][i] = -1;
+    }
+ 
+    for(int child : tree[src])
+    {
+        if(child != par)
+            binary_lifting(child, src);
+    }
+}
+int lift_node(int node, int jump_required)
+{
+    for(int i = 19; i >= 0; i--){
+        if(node == -1 || jump_required == 0)
+            break;
+        if(jump_required >= (1<<i)){
+            jump_required -= (1<<i);
+            node = up[node][i];
+        }
+    }
+    return node;
+}
+
+int LCA2(int u, int v) {
+    if(lvl[u] < lvl[v])
+    swap(u, v);
+    u=lift_node(u, lvl[u]-lvl[v]);
+    
+    if(u==v){
+        return u;
+    }
+
+    for(int i=19;i>=0;i--){
+        if(up[u][i] != up[v][i]){
+            u = up[u][i];
+            v=up[v][i];
+        }
+    }
+    return lift_node(u, 1);
+}
+ 
+int main() {
+    fast_io;
+    ll t,n,m,x,i,j,k,q;
+    cin >> n >> q;
+    fr(0,n-1)
+    {
+        int u,v;
+        cin >> u>>v;
+        tree[u].push_back(v);
+        tree[v].push_back(u);
+    }
+    binary_lifting(1, -1);
+    dfs(1, -1);
+    while(q--){
+        int node1, node2;
+        cin>>node1>>node2;
+        int x = LCA2(node1, node2);
+        int path_len = (lvl[node1]-lvl[x])+(lvl[node2]-lvl[x]);
+        cout<<path_len<<endl;
+    }
+    return 0;
+    
+}
