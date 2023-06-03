@@ -1,0 +1,24 @@
+class Solution {
+private:
+    int uniquePathsRec(int i, int j, vector<vector<int>>& t) {
+        // base case
+        if(i==0 && j==0) return 1;
+        if(i<0 || j<0) return 0;
+        
+        if(t[i][j] != -1) {
+            return t[i][j];
+        }
+        
+        int up_ans = uniquePathsRec(i-1, j, t);
+        int left_ans = uniquePathsRec(i, j-1, t);
+        
+        return t[i][j] = (up_ans + left_ans);
+    }
+    
+public:
+    int uniquePaths(int m, int n) {
+        
+        vector<vector<int>> t(m, vector<int> (n, -1));
+        return uniquePathsRec(m-1, n-1, t);
+    }
+};

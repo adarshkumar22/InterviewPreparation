@@ -1,0 +1,37 @@
+class Solution {
+private:
+    int minFallingPathSum(int i, int j, vector<vector<int>>& matrix, vector<vector<int>>& t) {
+        // base case
+        if(j<0 || j>=matrix.size()) return 1e9;
+        
+        if(i == 0) return matrix[0][j];
+        
+        if(t[i][j] != -1) return t[i][j];
+        
+        int up = matrix[i][j] + minFallingPathSum(i-1, j, matrix, t);
+        int left_daig = matrix[i][j] + minFallingPathSum(i-1, j-1, matrix, t);
+        int right_daig = matrix[i][j] + minFallingPathSum(i-1, j+1, matrix, t);
+        
+        return t[i][j] = min(up, min(left_daig, right_daig));
+    }
+public:
+    int minFallingPathSum(vector<vector<int>>& matrix) {
+        int n = matrix.size();
+        
+        int ans = INT_MAX;
+        
+        vector<vector<int>> t(n, vector<int>(n, -1));
+        
+        for(int j=0; j<n; j++) {
+            int cur_ans = minFallingPathSum(n-1, j, matrix, t);
+            
+            ans = min(ans, cur_ans);
+        }   
+        
+        return ans;
+    }
+};
+
+
+t.c. O(n*m);
+s.c. O(n*m) + O(n) stack space

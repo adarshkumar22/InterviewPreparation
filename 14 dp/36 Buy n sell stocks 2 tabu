@@ -1,0 +1,20 @@
+class Solution {
+
+public:
+    int maxProfit(vector<int>& prices) {
+        vector<vector<int>> t(prices.size()+1, vector<int>(2, 0));
+        
+        for(int ind = prices.size()-1; ind>=0; ind--) {
+            for(int canBuy = 0; canBuy<=1; canBuy++) {
+                if(canBuy){
+                    t[ind][canBuy] = max(-prices[ind] + t[ind+1][!canBuy], t[ind+1][canBuy]);
+                }
+                else{
+                    t[ind][canBuy] = max(prices[ind] + t[ind+1][!canBuy], t[ind+1][canBuy]);
+                }
+            }
+        }
+        
+        return t[0][1];
+    }
+};

@@ -1,0 +1,28 @@
+int findWays(vector<int> &num, int tar)
+{
+    // Write your code here.
+    int n = num.size();
+//     make a t vector same as in memoization
+//     also remove -1 that we put for memo
+    vector<vector<int>> t(n, vector<int>(tar+1, 0));
+    
+//     initialize -> same as base case in memoization
+    for(int i=0;i<n;i++) {
+        t[i][0] = 1;
+    }
+    
+    if(num[0] <= tar) t[0][num[0]] = 1;
+    
+//     loop thru the changing parameters in recursion, index and tar
+    for(int i=1;i<n;i++) {
+        for(int j=0;j<=tar;j++) {
+            int not_take = t[i-1][j];
+            int take = 0;
+            if(num[i] <= j) take = t[i-1][j-num[i]];
+
+            t[i][j] = take+not_take;
+        }
+    }
+    
+    return t[n-1][tar];
+}

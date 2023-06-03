@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int maxProfit(int ind, int canBuy, int cap, vector<int>& prices, vector<vector<vector<int>>>&t) {
+        if(cap == 0) return 0;
+        if(ind == prices.size()) {
+            return 0;
+        }
+        
+        if(t[ind][canBuy][cap] != -1) return t[ind][canBuy][cap];
+        
+        if(canBuy) {
+            return t[ind][canBuy][cap] = max(-prices[ind] + maxProfit(ind+1, !canBuy, cap, prices, t), maxProfit(ind+1, canBuy, cap,prices,t));
+        }
+        else {
+            return t[ind][canBuy][cap] = max(prices[ind] + maxProfit(ind+1, !canBuy, cap-1,prices, t), maxProfit(ind+1, canBuy,cap, prices, t));
+        }
+    }
+public:
+    int maxProfit(vector<int>& prices) {
+        vector<vector<vector<int>>> t(prices.size(), vector<vector<int>>(2, vector<int>(3, -1)));
+        return maxProfit(0, 1, 2, prices, t);
+    }
+};

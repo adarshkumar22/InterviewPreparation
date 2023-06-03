@@ -1,0 +1,32 @@
+int ninjaTraining(int index, vector<vector<int>> &points, int last, vector<vector<int>>& t) {
+    int maxi = -1;
+    if(index == 0) {
+        for(int i=0;i<=2;i++) {
+            if(i != last) {
+                maxi = max(maxi, points[index][i]);
+            }
+        }
+        return maxi;
+    }
+    
+    if(t[index][last] != -1) return t[index][last];
+    
+    maxi = -1;
+    for(int i=0;i<=2;i++) {
+        if(i != last) {
+            int ans = points[index][i] + ninjaTraining(index-1, points, i, t);
+            maxi = max(maxi, ans);
+        }
+    }
+    return t[index][last]=maxi;
+}
+
+int ninjaTraining(int n, vector<vector<int>> &points)
+{
+    // Write your code here.
+    vector<vector<int>> t(n, vector<int>(4, -1));
+    return ninjaTraining(n-1, points, 3, t);
+}
+
+// O(n*4*3)
+// O(n)+O(n*4)

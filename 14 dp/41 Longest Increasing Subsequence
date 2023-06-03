@@ -1,0 +1,23 @@
+class Solution {
+    int lengthOfLIS(int ind, int prev_ind, vector<int>& nums, vector<vector<int>>&t) {
+        if(ind == nums.size()){
+            return 0;
+        }
+        
+        if(t[ind][prev_ind+1] != -1) return t[ind][prev_ind+1];
+        
+        int not_take = lengthOfLIS(ind+1, prev_ind, nums, t);
+        int take = 0;
+        if(prev_ind == -1 || nums[ind] > nums[prev_ind]) {
+            take = 1 + lengthOfLIS(ind+1, ind, nums, t);
+        }
+        
+        return t[ind][prev_ind+1] = max(not_take, take);
+    }
+public:
+    int lengthOfLIS(vector<int>& nums) {
+        int n = nums.size();
+        vector<vector<int>> t(n, vector<int>(n+1, -1));
+        return lengthOfLIS(0, -1, nums, t);
+    }
+};

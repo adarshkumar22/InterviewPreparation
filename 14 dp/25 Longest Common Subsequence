@@ -1,0 +1,25 @@
+class Solution {
+    int dp[1001][1001];
+
+    int LCS(string& X, string &Y, int n, int m) {
+        // base case
+        if (n == 0 || m == 0)
+            return 0;
+
+        if (dp[n][m] != -1)
+            return dp[n][m];
+
+        if (X[n - 1] == Y[m - 1])
+            dp[n][m] = 1 + LCS(X, Y, n - 1, m - 1);
+        else
+            dp[n][m] = max(LCS(X, Y, n - 1, m), LCS(X, Y, n, m - 1)); 
+
+        return dp[n][m];
+    }
+public:
+    int longestCommonSubsequence(string X, string Y) {
+        memset(dp, -1, sizeof(dp));
+        int n = X.length(), m = Y.length();
+        return LCS(X, Y, n, m);
+    }
+};

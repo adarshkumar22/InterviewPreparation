@@ -1,0 +1,3 @@
+if subset of sum/2 exist.
+if(sum%2 == 1) return false;
+check that using subset sum equal to target.

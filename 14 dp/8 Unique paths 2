@@ -1,0 +1,28 @@
+class Solution {
+private:
+    
+    int uniquePathsRec(int i, int j, int m, int n, vector<vector<int>>& obstacleGrid, vector<vector<int>>& t) {
+        // base case
+        if(i<m && j<n && obstacleGrid[i][j] == 1) return 0;
+        if(i==m-1 && j==n-1) return 1;
+        if(i>=m || j>=n) return 0;
+        
+        if(t[i][j] != -1) {
+            return t[i][j];
+        }
+        
+        int up_ans = uniquePathsRec(i+1, j, m, n, obstacleGrid, t);
+        int left_ans = uniquePathsRec(i, j+1, m, n, obstacleGrid, t);
+        
+        return t[i][j] = (up_ans + left_ans);
+    }
+    
+    
+public:
+    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {
+        
+        int m = obstacleGrid.size(), n = obstacleGrid[0].size();
+        vector<vector<int>> t(m, vector<int> (n, -1));
+        return uniquePathsRec(0, 0, m, n, obstacleGrid, t);
+    }
+};

@@ -1,0 +1,19 @@
+vector<int> t(46, -1);
+
+class Solution {
+public:
+    int climbStairs(int n) {
+        // base case
+        if(n==0 || n==1) return 1;
+        
+        if(t[n] != -1) {
+            return t[n];
+        }
+        
+        // all possible steps
+        int ways1 = climbStairs(n-1);
+        int ways2 = climbStairs(n-2);
+        
+        return t[n] = ways1 + ways2;
+    }
+};

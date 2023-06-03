@@ -1,0 +1,26 @@
+class Solution {
+private:
+    int minDistance(int i, int j, string &word1, string &word2, vector<vector<int>>& t) {
+        if(i == 0) return j;
+        else if(j == 0) return i;
+        
+        if(t[i][j] != -1) return t[i][j];
+        
+        if(word1[i-1] == word2[j-1]) {
+            return t[i][j] = minDistance(i-1, j-1, word1, word2, t);
+        }
+        else{
+            int insert = minDistance(i, j-1, word1, word2, t);
+            int delete1 = minDistance(i-1, j, word1, word2, t);
+            int replace = minDistance(i-1, j-1, word1, word2, t);
+            
+            return t[i][j] = 1 + min(insert, min(delete1, replace));
+        }
+    }
+public:
+    int minDistance(string word1, string word2) {
+        int n = word1.size(), m = word2.size();
+        vector<vector<int>> t(n+1, vector<int>(m+1, -1));
+        return minDistance(n, m, word1, word2, t);
+    }
+};

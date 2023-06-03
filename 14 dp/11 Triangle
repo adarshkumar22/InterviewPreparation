@@ -1,0 +1,19 @@
+class Solution {
+private:
+    int minimumTotalRec(int i, int j, vector<vector<int>>& triangle, vector<vector<int>>& t) {
+        if(i == triangle.size()-1) return triangle[i][j];
+        
+        if(t[i][j] != -1) return t[i][j]; 
+        
+        int down = minimumTotalRec(i+1, j, triangle, t) + triangle[i][j];
+        int daig = minimumTotalRec(i+1, j+1, triangle, t) + triangle[i][j];
+        
+        return t[i][j] = min(down, daig);
+    }
+public:
+    int minimumTotal(vector<vector<int>>& triangle) {
+        int n = triangle.size();
+        vector<vector<int>> t(n, vector<int>(n, -1));
+        return minimumTotalRec(0, 0, triangle, t);
+    }
+};

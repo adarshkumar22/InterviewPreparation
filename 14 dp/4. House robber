@@ -1,0 +1,20 @@
+class Solution {
+private:
+    int robRec(vector<int>& nums, int index, vector<int>& t) {
+        if(index < 0) return 0;
+        if(t[index] != -1) {
+            return t[index];
+        }
+        
+        int picked = nums[index] + robRec(nums, index-2, t);
+        int not_picked = robRec(nums, index-1, t);
+        int ans = max(picked, not_picked);
+        return t[index] = ans;
+    }
+public:
+    int rob(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> t(n, -1);
+        return robRec(nums, n-1, t);
+    }
+};

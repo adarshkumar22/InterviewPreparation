@@ -1,0 +1,37 @@
+class Solution {
+private:
+    
+    int coinChangeRec(int i, vector<int> & coins, int amount, vector<vector<int>> &t) {
+        // base case
+        if(i==0) {
+            if(amount%coins[i] == 0) return 1;
+            else return 0;
+        }
+        
+        if(t[i][amount] != -1) return t[i][amount];
+        
+        int not_take = coinChangeRec(i-1, coins, amount, t);
+        int take = 0;
+        
+        if(coins[i] <= amount) {
+            // take 1 instance of ith coin
+            take = coinChangeRec(i, coins, amount - coins[i], t);
+        }
+        
+        return t[i][amount] = not_take + take;
+    }
+                 
+              
+    int coinChange(vector<int>& coins, int amount) {
+        
+        vector<vector<int>> t (coins.size(), vector<int>(amount+1, -1));
+        int ans = coinChangeRec(coins.size()-1, coins, amount, t);
+        // if(ans >= 1e9) return -1;
+        return ans;
+        
+    }
+public:
+    int change(int amount, vector<int>& coins) {
+        return coinChange(coins, amount);
+    }
+};

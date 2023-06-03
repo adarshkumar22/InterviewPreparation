@@ -1,0 +1,18 @@
+int findWays(int i, vector<int>& num, int tar, vector<vector<int>>& t) {
+    if(tar == 0) return 1;
+    if(i == 0) return num[i] == tar;
+    if(t[i][tar] != -1) return t[i][tar];
+    int not_take = findWays(i-1, num, tar, t);
+    int take = 0;
+    if(num[i] <= tar) take = findWays(i-1, num, tar-num[i], t);
+    
+    return t[i][tar] = take+not_take;
+}
+
+int findWays(vector<int> &num, int tar)
+{
+    // Write your code here.
+    int n = num.size();
+    vector<vector<int>> t(n, vector<int>(tar+1, -1));
+    return findWays(n-1, num, tar, t);
+}

@@ -1,0 +1,28 @@
+class Solution {
+private:
+    int minPathSum(int i, int j, vector<vector<int>>& grid, vector<vector<int>>& t) {
+        int m = grid.size(), n = grid[0].size();
+        
+        if(i == m-1 && j == n-1) {
+            return grid[i][j];
+        }
+        if(i >= m || j >= n) {
+            return INT_MAX;
+        }
+        
+        if(t[i][j] != -1) {
+            return t[i][j];
+        }
+        
+        long long move_down = grid[i][j] + (long long)minPathSum(i+1, j, grid, t);
+        long long move_right = grid[i][j] + (long long)minPathSum(i, j+1, grid, t);
+        
+        return t[i][j] = min(move_down, move_right);
+    }
+public:
+    int minPathSum(vector<vector<int>>& grid) {
+        int m = grid.size(), n = grid[0].size();
+        vector<vector<int>> t(m, vector<int> (n, -1));
+        return minPathSum(0, 0, grid, t);
+    }
+};

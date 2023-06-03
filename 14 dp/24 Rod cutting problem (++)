@@ -1,0 +1,20 @@
+int f(int ind, int N, vector<int> &price, vector<vector<int>> &t) {
+    if(ind == 0) {
+        return N*price[0];
+    }
+    if(t[ind][N] != -1) return t[ind][N];
+    int not_take = 0 + f(ind-1, N, price,t);
+    int take = INT_MIN, rod_len = ind+1;
+    if(rod_len  <= N) {
+        take = price[ind] + f(ind, N - rod_len, price, t);
+    }
+    
+    return t[ind][N] = max(not_take, take);
+}
+
+int cutRod(vector<int> &price, int n)
+{
+	// Write your code here.
+    vector<vector<int>> t(n, vector<int> (n+1, -1));
+    return f(n-1, n, price, t);
+}
