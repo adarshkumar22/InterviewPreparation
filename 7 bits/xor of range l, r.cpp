@@ -13,19 +13,19 @@ int findXOR(int n)
 {
 	int mod = n % 4;
 
-	// If n is a multiple of 4
+	// If n is a multiple of 4 = 4, 8, 12
 	if (mod == 0)
 		return n;
 
-	// If n % 4 gives remainder 1
+	// If n % 4 gives remainder 1 = 1, 5, 9
 	else if (mod == 1)
 		return 1;
 
-	// If n % 4 gives remainder 2
+	// If n % 4 gives remainder 2 = 2, 6, 10
 	else if (mod == 2)
 		return n + 1;
 
-	// If n % 4 gives remainder 3
+	// If n % 4 gives remainder 3 = 3, 7, 11
 	else if (mod == 3)
 		return 0;
 }

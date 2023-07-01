@@ -1,0 +1,8 @@
+Shallow copy in C++ creates a new object that points to the same memory locations as the 
+original object. This means that both the original object and the copied object share the 
+same underlying memory.
+
+When you perform a shallow copy, any modifications made to the shared data through one 
+object will be reflected in the other object as well since they point to the same memory 
+location. 
+

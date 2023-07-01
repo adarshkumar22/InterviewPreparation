@@ -1,0 +1,28 @@
+Selection sort- 
+Min element select then swap it with front
+n2, can be stable
+
+bubble
+repeatedly swap two adj element, for n-1 iterations
+best n for already sorted array, worst n2
+it is stable
+
+Stable = maintain relative order of elements with same key 4i, 4j, 4k
+
+insertion
+[sorted][i unsorted]
+take i and put in correct position in sorted part
+best n for sorted array, worst n2 for reverse sorted array
+Uses- When input array is small or array is almost sorted
+
+Quick
+In QuickSort we first *partition* the array in place such that all elements to the left of the pivot element are smaller, 
+while all elements to the right of the pivot are greater than the pivot. Then we recursively call the same procedure 
+for left and right subarrays. 
+Unlike merge sort, we don’t need to merge the two sorted arrays. Thus Quicksort requires lesser auxiliary space than 
+Merge Sort, which is why it is often preferred to Merge Sort. Using a randomly generated pivot we can further improve 
+the time complexity of QuickSort.
+
+worst case = n2, for sorted array
+best case = nlogn, when pivot is middle element
+Can be made stable by comparing indexes

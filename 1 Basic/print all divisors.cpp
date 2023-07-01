@@ -1,3 +1,5 @@
+
+
 void printDivisorsOptimal(int n){
     
     cout<<"The Divisors of "<<n<<" are:"<<endl;
@@ -11,4 +13,4 @@ void printDivisorsOptimal(int n){
 }
 
 
-O(sqrt(n))
+// O(sqrt(n))

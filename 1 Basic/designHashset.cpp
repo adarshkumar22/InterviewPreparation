@@ -31,3 +31,7 @@ public:
         return it != set[i].end();
     }
 };
+
+
+// STL set, map -> Balanced BST
+// while unordered one's are done using HASH

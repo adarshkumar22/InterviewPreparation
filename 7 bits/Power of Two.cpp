@@ -9,3 +9,6 @@ public:
         return n>0 && !(n&(n-1));
     }
 };
+
+// Get number with rightmost set bit as set
+n & ~(n-1) 
