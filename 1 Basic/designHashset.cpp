@@ -32,6 +32,5 @@ public:
     }
 };
 
-
 // STL set, map -> Balanced BST
-// while unordered one's are done using HASH
+// while unordered set is done using HASH

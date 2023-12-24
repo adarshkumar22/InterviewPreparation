@@ -72,4 +72,3 @@ This helps to distribute the keys more evenly, reducing clustering compared to l
 Double hashing: This technique involves using a different hash function to determine the next slot. The formula typically includes both 
 the initial hash value and the iteration number. Double hashing helps avoid clustering issues but may have poorer cache performance 
 and requires extra time to calculate two hash functions.
-

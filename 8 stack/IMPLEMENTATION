@@ -1,0 +1,16 @@
+Stack using array: Top pointer
+Queue using array: Rear and front pointer
+Stack using Queue: Maintain the stack order in the queue by reversing the elements present in the queue.
+                   Do this while the push operation
+Queue using Stack: 
+1. Brute force mein you maintain a queue in q1 and using q2 to do that.
+By transferring q1 elements into q2 while pushing a new element. t.c = o(N)
+1. Direct push, 
+For pop, if output is empty then transfer q1 to q2
+Input: contains elements in there coming order (as stack)
+Output: it maintains the actual queue order of elements 
+But when you transfer input to ouput, input elem becomes in queue order
+
+Stack using LL: 
+
+Queue using LL:

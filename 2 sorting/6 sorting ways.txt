@@ -23,6 +23,29 @@ Unlike merge sort, we don’t need to merge the two sorted arrays. Thus Quicksor
 Merge Sort, which is why it is often preferred to Merge Sort. Using a randomly generated pivot we can further improve 
 the time complexity of QuickSort.
 
+int partition(int arr[],int low,int high)
+{
+  //choose the pivot
+   
+  int pivot=arr[high];
+  //Index of smaller element and Indicate
+  //the right position of pivot found so far
+  int i=(low-1);
+   
+  for(int j=low;j<=high;j++)
+  {
+    //If current element is smaller than the pivot
+    if(arr[j]<pivot)
+    {
+      //Increment index of smaller element
+      i++;
+      swap(arr[i],arr[j]);
+    }
+  }
+  swap(arr[i+1],arr[high]);
+  return (i+1);
+}
+
 worst case = n2, for sorted array
 best case = nlogn, when pivot is middle element
 Can be made stable by comparing indexes

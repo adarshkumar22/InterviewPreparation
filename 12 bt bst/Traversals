@@ -1,0 +1,16 @@
+PREORDER
+Take root first, go left and right
+Go right first as you want left to be on stack top
+Stack condition: while(!st.empty())
+Push root at start
+
+INORDER
+You want root to be read after left side. Keep pushing all lefts
+When no more left exist, then you take out stack top and go right.
+Stack condition: while(true)
+Don't push root at start
+Break condition is when you cur is NULL and stack is also empty
+
+POSTORDER
+Stack condition: while(cur != NULL || !st.empty())
+root is not pushed

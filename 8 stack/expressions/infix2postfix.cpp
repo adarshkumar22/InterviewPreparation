@@ -2,24 +2,20 @@
 // The compiler scans the expression either from left to right or from right to left. 
 // Consider the expression: a + b * c + d
 
-// The compiler first scans the expression to evaluate the expression b * c, then again scans the expression
-//  to add a to it. 
-// The result is then added to d after another scan. 
-// The repeated scanning makes it very inefficient. Infix expressions are easily readable and solvable by 
-// humans whereas the computer cannot differentiate the operators and parenthesis easily so, it is better to
-//  convert the expression to postfix(or prefix) form before evaluation.
+// The compiler first scans the expression to evaluate the expression b * c, then again scans the expression to add a to it. 
+// The result is then added to d after another scan. The repeated scanning makes it very inefficient. Infix expressions are 
+// easily readable and solvable by humans whereas the computer cannot differentiate the operators and parenthesis easily so, 
+// it is better to convert the expression to postfix(or prefix) form before evaluation.
 
-// The corresponding expression in postfix form is abc*+d+. The postfix expressions can be evaluated easily 
-// using a stack. 
-
-// C++ code to convert infix expression to postfix
+// Directly add non brackets and operators into result
+// If ch == operator, solve all greater prec operator present in stack and add in result
+// When ) is encountered, solve until you get ( from stack top
 
 #include <bits/stdc++.h>
 using namespace std;
 
 // Function to return precedence of operators
-int prec(char c)
-{
+int prec(char c) {
 	if (c == '^')
 		return 3;
 	else if (c == '/' || c == '*')
@@ -32,12 +28,9 @@ int prec(char c)
 
 // The main function to convert infix expression
 // to postfix expression
-void infixToPostfix(string s)
-{
-
+void infixToPostfix(string s) {
 	stack<char> st;
 	string result;
-
 	for (int i = 0; i < s.length(); i++) {
 		char c = s[i];
 
@@ -62,7 +55,6 @@ void infixToPostfix(string s)
 			}
 			st.pop();
 		}
-
 		// If an operator is scanned
 		else {
             // Agar stack.top() ka prec zayda hai toh solve kardo ausko!
@@ -73,24 +65,17 @@ void infixToPostfix(string s)
 			st.push(c);
 		}
 	}
-
 	// Pop all the remaining elements from the stack
 	while (!st.empty()) {
 		result += st.top();
 		st.pop();
 	}
-
 	cout << result << endl;
 }
 
-// Driver code
-int main()
-{
+int main() {
 	string exp = "a+b*(c^d-e)^(f+g*h)-i";
     // postfix = abcd^e-fgh*+^*+i-
-
-	// Function call
 	infixToPostfix(exp);
-	
 	return 0;
 }

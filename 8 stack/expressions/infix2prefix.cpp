@@ -1,16 +1,15 @@
-// C++ program to convert infix to prefix
+// Reverse infix exp and replce '(' with ')' and vice versa.
+// Reverse of post fix exp is prefix exp
+
 #include <bits/stdc++.h>
 using namespace std;
 
 // Function to check if the character is an operator
-bool isOperator(char c)
-{
+bool isOperator(char c) {
     return (!isalpha(c) && !isdigit(c));
 }
 
-// Function to get the priority of operators
-int getPriority(char C)
-{
+int getPriority(char C) {
     if (C == '-' || C == '+')
         return 1;
     else if (C == '*' || C == '/')
@@ -20,57 +19,33 @@ int getPriority(char C)
     return 0;
 }
 
-// Function to convert the infix expression to postfix
-string infixToPostfix(string infix)
-{
+string infixToPostfix(string infix) {
     infix = '(' + infix + ')';
     int l = infix.size();
     stack<char> char_stack;
     string output;
 
-    for (int i = 0; i < l; i++)
-    {
-
-        // If the scanned character is an
-        // operand, add it to output.
+    for (int i = 0; i < l; i++) {
         if (isalpha(infix[i]) || isdigit(infix[i]))
             output += infix[i];
-
-        // If the scanned character is an
-        // ‘(‘, push it to the stack.
         else if (infix[i] == '(')
             char_stack.push('(');
-
-        // If the scanned character is an
-        // ‘)’, pop and output from the stack
-        // until an ‘(‘ is encountered.
-        else if (infix[i] == ')')
-        {
-            while (char_stack.top() != '(')
-            {
+        else if (infix[i] == ')') {
+            while (char_stack.top() != '(') {
                 output += char_stack.top();
                 char_stack.pop();
             }
-
-            // Remove '(' from the stack
             char_stack.pop();
         }
-
-        // Operator found
-        else if (isOperator(char_stack.top()))
-        {
-            while (getPriority(infix[i]) < getPriority(char_stack.top()))
-            {
+        else if (isOperator(char_stack.top())) {
+            while (getPriority(infix[i]) < getPriority(char_stack.top())) {
                 output += char_stack.top();
                 char_stack.pop();
             }
-
-            // Push current Operator on stack
             char_stack.push(infix[i]);
         }
     }
-    while (!char_stack.empty())
-    {
+    while (!char_stack.empty()) {
         output += char_stack.top();
         char_stack.pop();
     }
@@ -78,45 +53,108 @@ string infixToPostfix(string infix)
 }
 
 // Function to convert infix to prefix notation
-string infixToPrefix(string infix)
-{
+string infixToPrefix(string infix) {
     // Reverse String and replace ( with ) and vice versa
-    // Get Postfix
-    // Reverse Postfix
+    // Get Postfix then Reverse Postfix
     int l = infix.size();
 
     // Reverse infix
     reverse(infix.begin(), infix.end());
 
     // Replace ( with ) and vice versa
-    for (int i = 0; i < l; i++)
-    {
-
+    for (int i = 0; i < l; i++) {
         if (infix[i] == '(')
-        {
             infix[i] = ')';
-        }
         else if (infix[i] == ')')
-        {
             infix[i] = '(';
-        }
     }
 
     string prefix = infixToPostfix(infix);
-
-    // Reverse postfix
+    cout<<prefix<<endl;
     reverse(prefix.begin(), prefix.end());
-
+    cout<<prefix<<endl;
     return prefix;
 }
 
-// Driver code
 int main()
 {
     string s = ("a+b*(c^d-e)^(f+g*h)-i");
     // prefix = -+a*b^-^cde+f*ghi
-
-    // Function call
-    cout << infixToPrefix(s) << std::endl;
+    // postfix = abcd^e-fgh*+^*+i-
+    cout << infixToPrefix(s) << endl;
     return 0;
 }
+
+
+
+
+
+// #include <iostream>
+// #include <stack>
+// #include <string>
+
+// // Function to determine the precedence of operators
+// int precedence(char op) {
+//     if (op == '+' || op == '-')
+//         return 1;
+//     else if (op == '*' || op == '/')
+//         return 2;
+//     else if (op == '^')
+//         return 3;
+//     else
+//         return 0;
+// }
+
+// // Function to convert infix expression to prefix expression
+// std::string infixToPrefix(const std::string& infix) {
+//     std::stack<char> stack;
+//     std::string prefix;
+
+//     // Iterate through the infix expression from right to left
+//     for (int i = infix.length() - 1; i >= 0; i--) {
+//         char c = infix[i];
+
+//         if (isalnum(c)) {
+//             // Operand: Append to prefix
+//             prefix = c + prefix;
+//         } else if (c == ')') {
+//             // Closing parenthesis: Push to stack
+//             stack.push(c);
+//         } else if (c == '(') {
+//             // Opening parenthesis: Pop operators from stack and append to prefix
+//             while (!stack.empty() && stack.top() != ')') {
+//                 prefix = stack.top() + prefix;
+//                 stack.pop();
+//             }
+
+//             // Discard the opening parenthesis
+//             if (!stack.empty())
+//                 stack.pop();
+//         } else {
+//             // Operator: Compare precedence and push to stack
+//             while (!stack.empty() && precedence(stack.top()) > precedence(c)) {
+//                 prefix = stack.top() + prefix;
+//                 stack.pop();
+//             }
+//             stack.push(c);
+//         }
+//     }
+
+//     // Pop any remaining operators from the stack and append to prefix
+//     while (!stack.empty()) {
+//         prefix = stack.top() + prefix;
+//         stack.pop();
+//     }
+
+//     return prefix;
+// }
+
+// int main() {
+//     std::string infix = "a+b*(c^d-e)^(f+g*h)-i";
+//     std::string prefix = infixToPrefix(infix);
+
+//     std::cout << "Infix Expression: " << infix << std::endl;
+//     std::cout << "Prefix Expression: " << prefix << std::endl;
+
+//     return 0;
+// }
