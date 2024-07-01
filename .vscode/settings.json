@@ -12,6 +12,7 @@
         "vector": "cpp",
         "type_traits": "cpp",
         "deque": "cpp",
-        "string": "cpp"
+        "string": "cpp",
+        "iostream": "cpp"
     }
 }

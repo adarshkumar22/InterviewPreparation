@@ -1,0 +1,16 @@
+While both traversals provide information about the root and the subtrees, 
+they do not give any specific indication of the order in which the subtrees 
+should be attached to the root. 
+
+using the inorder traversal, which visits the left subtree, root, and then 
+the right subtree, in conjunction with either the preorder or postorder 
+traversal, provides enough information to uniquely determine the structure 
+of the binary tree. The inorder traversal helps establish the relative 
+positions of the nodes and differentiate between left and right subtrees, 
+allowing for the construction of a unique binary tree.
+
+The preorder traversal is useful in scenarios where we need to obtain the 
+root node's information before traversing its children. 
+
+Inorder traversal se pata chalta hai ki left subtree kya hai and right 
+subtree kya hai

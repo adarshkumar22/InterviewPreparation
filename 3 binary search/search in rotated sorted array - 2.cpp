@@ -1,24 +1,29 @@
 class Solution {
 public:
-    bool search(vector<int>& nums, int tar) {
-        int lo = 0, hi = nums.size()-1, mid;
-        
-        while(lo<=hi)
-        {
-            mid = (lo + hi) >> 1;
-            if(nums[mid] == tar) return true;
-
-            if( (nums[lo] == nums[mid]) && (nums[hi] == nums[mid]) ) {++lo; --hi;} // 1 0 1 1 1
-
-            else if(nums[lo] <= nums[mid])
-            {
-                if( (nums[lo]<=tar) && (nums[mid] > tar) ) hi = mid-1;
-                else lo = mid + 1; 
+    bool search(vector<int>& nums, int target) {
+        int start = 0, end = nums.size() - 1;
+        while(start <= end) {
+            int mid = start + (end - start)  / 2;
+            if(nums[mid] == target) return true;
+            // We can't take decision correct decision if nums[start], mid, nums[end] are same
+            // eg = 1 0 1 1 1
+            //      s   m   e, as s == m, [s, m] is sorted? No
+            // eg = 1 1 0 1 1 1 1
+            //      s     m     e, as s==m, [s, m ] is sorted?, s++, e--
+            // eg changed to = 1 0 1 1 1
+            if(nums[start] == nums[mid] && nums[end] == nums[mid]) {
+                start++;
+                end--;
             }
-            else
-            {
-                if((nums[mid] < tar) &&  (nums[hi] >= tar) ) lo = mid+1;
-                else hi = mid-1;
+            else if(nums[start] <= nums[mid]) { // left part of array is sorted
+                // target lies in left part, go search there
+                if(target >= nums[start] && target < nums[mid]) end = mid - 1;
+                else start = mid + 1;
+            }
+            else { // right part of the array is sorted
+                // target lies in right part, go there
+                if(target > nums[mid] && target <= nums[end]) start = mid + 1;
+                else end = mid - 1;
             }
         }
         return false;
