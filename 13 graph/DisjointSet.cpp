@@ -7,6 +7,9 @@
 // So, now overall the T.C. to get the ultimate parent will become logn, it is theoritically proven
 // Here comes path compression- Whenever new nodes come we attach it to the direct parent.
 
+// Why connect less rank with higher rank?
+// to reduce the height of the tree and to get the parent of a node quickly
+
 class DisjointSet {
 public:
     vector<int> rank, parent, size;

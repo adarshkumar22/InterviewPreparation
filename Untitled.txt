@@ -1,0 +1,28 @@
+Siemens
+Browser stack
+Adobe
+Salesforce
+Qualcomm
+Pluswealth
+Gameskraft
+DP world
+Winzo
+Flipkart
+NXP semi
+Arm
+Arista N/W
+CDOT
+Coinbase
+Coinswitch
+Urban company
+Aristocrat gaming
+Myntra 
+Meesho
+Razorpay
+Kapstan
+
+
+
+core subjects
+javascript, react
+low level design

@@ -1,0 +1,32 @@
+// int numTrees(int n) {
+//     if(n==0 || n==1) return 1;
+//     int sum = 0;
+//     for(int i=0; i<n; i++) {
+//         sum += numTrees(n-1-i) * numTrees(i);
+//     }
+//     return sum;
+// }
+
+//  If my bst has ith node as head, then left side of it will have (ith nodes) right side of it will have (n-i-1) nodes
+//  N = 9, ith = 5, left side will have 4 nodes, right side will have 4 nodes
+
+class Solution {
+    unordered_map<int, int> m;
+public:
+    int numTrees(int n) {
+        if(n == 0 || n == 1) return 1;
+        int totalUniqueBST = 0;
+        for(int rootNode = 1; rootNode <= n; rootNode++){
+            int nodesOnLeftSide = rootNode - 1;
+            int nodesOnRightSide = n - rootNode;
+            if(m.count(nodesOnRightSide) == 0) {
+                m[nodesOnRightSide] = numTrees(nodesOnRightSide);
+            }
+            if(m.count(nodesOnLeftSide) == 0){
+                m[nodesOnLeftSide] = numTrees(nodesOnLeftSide);
+            }
+            totalUniqueBST += m[nodesOnRightSide] * m[nodesOnLeftSide];
+        }
+        return totalUniqueBST;
+    }
+};

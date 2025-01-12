@@ -74,7 +74,8 @@ void infixToPostfix(string s) {
 }
 
 int main() {
-	string exp = "a+b*(c^d-e)^(f+g*h)-i";
+	// string exp = "a+b*(c^d-e)^(f+g*h)-i";
+	string exp = "c+a*b";
     // postfix = abcd^e-fgh*+^*+i-
 	infixToPostfix(exp);
 	return 0;

@@ -1,0 +1,28 @@
+vector<bool> sieve(int n) {
+    vector<bool> prime(n+1, true);
+    prime[0] = false;
+    prime[1] = false;
+    for(int p = 2; p * p <= n; p++) {
+        if(prime[p]) {
+            for(int i = p*p; i <= n; i+=p) {
+                prime[i] = false;
+            }
+        }
+    }
+    return prime;
+}
+
+class Solution {
+public:
+    int nonSpecialCount(int l, int r) {
+        int ans = r-l+1;
+        int xl = sqrt(l), xr = sqrt(r);
+        vector<bool> prime = sieve(xr);
+        for(int i = xl; i <= xr; i++) {
+            if(prime[i] == true && i*i >= l && i*i <= r) {
+                ans--;
+            }
+        }
+        return ans;
+    }
+};

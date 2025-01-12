@@ -25,13 +25,15 @@ public:
         return dummy;
     }
 
-    // When we delete a node, we neet to replace with some node either left or right subtree. Maintaing the BST property
+    // When we delete a node, we need to replace with some node either left or right subtree. Maintaining the BST property
     TreeNode* getValidNode(TreeNode* root) {
         // If either side is NULL, then the Not NULL side of root becomes a valid option
         if(root->left == NULL) return root->right;
         if(root->right == NULL) return root->left;
         // OPTION 1: take next left's right most node.
-        // OPTION 1: take next right's left most node.
+        // OPTION 2: take next right's left most node.
+        // Answer will be root->left only!
+        // on line 38 you are just connecting the left side lastNode to right side.
         TreeNode* lastNode = getRightMostNode(root->left);
         lastNode->right = root->right;
         return root->left;

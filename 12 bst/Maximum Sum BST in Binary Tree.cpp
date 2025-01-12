@@ -1,6 +1,5 @@
 // BRUTE: Validate BST for each node
 
-
 class NodeValue {
 public:
     int maxNode, minNode, sum;
@@ -20,6 +19,7 @@ private:
         auto left = maxSumBSTHelper(root->left);
         auto right = maxSumBSTHelper(root->right);
         
+        // Valid BST
         if(left.maxNode < root->val && right.minNode > root->val) {
             int mini = min(root->val, left.minNode);
             int maxi = max(root->val, right.maxNode);

@@ -23,9 +23,11 @@ public:
     // Decodes your encoded data to tree.
     TreeNode* deserialize(string data) {
         if(data.size() == 0) return NULL;
-        stringstream s(data); // string stream makes you iterate your string as a input stream using the getline function. It is present in string header
+        // string stream makes you iterate your string as a input stream using the getline function. It is present in string header
+        stringstream s(data); 
         string str;
-        getline(s, str, ','); // getline function extracts the character from the input stream and appends it to str until the delimiter is encountered
+        // getline function extracts the character from the input stream and appends it to str until the delimiter is encountered
+        getline(s, str, ','); 
         TreeNode* root = new TreeNode(stoi(str)); // string to integer function
         queue<TreeNode*> q;
         q.push(root);

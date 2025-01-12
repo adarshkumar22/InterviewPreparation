@@ -1,0 +1,8 @@
+Factory Pattern
+Purpose: The Factory pattern is used to create objects without specifying the exact class of object that will be created. It encapsulates object creation logic.
+When to Use: Use it when you want to delegate the responsibility of object creation and hide the instantiation logic.
+
+Strategy Pattern
+Purpose: The Strategy pattern is used to define a family of algorithms, encapsulate each one, and make them interchangeable. It allows the algorithm to vary independently from the clients that use it.
+When to Use: Use it when you need to switch between different algorithms or behaviors at runtime.
+
